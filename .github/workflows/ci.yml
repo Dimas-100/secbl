@@ -1,0 +1,26 @@
+name: ci
+on:
+  push:
+    branches: [master]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  # Branch protection requires this job by name: renaming it blocks every merge
+  # until the rule is updated, and an `if:` would let a skipped run count as passed.
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      # Left out, because they need the service-role key and write to the Supabase project
+      # that serves production: tests/*.integration.test.ts (they crash without the
+      # variables instead of skipping) and `npm run test:e2e`. Run those by hand.
+      - run: npm test -- --exclude "tests/**/*.integration.test.ts"
+      - run: npm run build   # needs no Supabase variables
