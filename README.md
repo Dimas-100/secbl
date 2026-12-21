@@ -90,8 +90,8 @@ Database changes are SQL files in `supabase/migrations/`, applied in order to a 
 ```bash
 npm run lint
 npx tsc --noEmit
-npx vitest run --exclude "tests/*.integration.test.ts"   # pure logic, no network
-npx vitest run                                           # + RLS/messaging/push tests against the live project
+npm test                                                 # pure logic, no network
+npm run test:integration                                 # RLS/messaging/push tests against the live project
 npx playwright test --workers=1                          # e2e; parallel runs are flaky from cold compiles, not bugs
 npm run build
 ```
