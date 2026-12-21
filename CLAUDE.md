@@ -5,6 +5,8 @@
 - The repo is public. Tests, fixtures, specs and commit messages use invented names only ("Player A"); never copy a
   real member's name into the repo, from the database or anywhere else. The ship guard refuses a push carrying a
   current member's name.
+- `npm test` is the safe suite. `npm run test:integration` and `npm run test:e2e` create and delete rows in the
+  Supabase project that serves production: run them only when a change needs them.
 
 ## Feature specs and gotchas (2026-10-06 work)
 

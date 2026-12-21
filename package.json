@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "vitest run --passWithNoTests",
+    "test": "vitest run --passWithNoTests --exclude \"tests/**/*.integration.test.ts\"",
+    "test:integration": "vitest run integration --passWithNoTests",
     "test:e2e": "playwright test"
   },
   "dependencies": {
